@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="lolcraft"
+version="1.0.0"
+displayName="LolCraft: Банан, Тапок и Курица"
+authors="Claude"
+description='''
+Самый несерьёзный мод для Minecraft.
+Банановая кожура, тапок судьбы, подушка-пердушка и курица-граната.
+Куры уже знают, где ты живёшь.
+'''
+
+[[dependencies.lolcraft]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.lolcraft]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"

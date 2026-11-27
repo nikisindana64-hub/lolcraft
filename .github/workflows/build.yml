@@ -1,0 +1,60 @@
+name: Build mod
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # нужно только для публикации релиза по тегу
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # Берём самую свежую стабильную NeoForge 21.1.x (1.21.1). Если maven недоступен,
+      # используется neo_version из gradle.properties.
+      - name: Resolve NeoForge version
+        id: neo
+        run: |
+          V=$(curl -fsSL --retry 3 https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml \
+              | grep -oE '<version>21\.1\.[0-9]+</version>' \
+              | sed -E 's#</?version>##g' | sort -V | tail -n1 || true)
+          if [ -z "$V" ]; then
+            V=$(grep '^neo_version=' gradle.properties | cut -d= -f2)
+          fi
+          echo "Using NeoForge $V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Build
+        run: gradle build --stacktrace -Pneo_version=${{ steps.neo.outputs.version }}
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: lolcraft-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Publish release (tags like v1.0.0)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/libs/*.jar
+          generate_release_notes: true
