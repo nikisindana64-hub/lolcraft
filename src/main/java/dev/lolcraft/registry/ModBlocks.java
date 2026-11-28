@@ -2,6 +2,7 @@ package dev.lolcraft.registry;
 
 import dev.lolcraft.LolCraft;
 import dev.lolcraft.block.BananaPeelBlock;
+import dev.lolcraft.block.PrankTntBlock;
 import dev.lolcraft.block.WhoopeeCushionBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,4 +30,10 @@ public class ModBlocks {
                     .noOcclusion()
                     .sound(SoundType.WOOL)
                     .pushReaction(PushReaction.DESTROY)));
+
+    public static final DeferredBlock<PrankTntBlock> PRANK_TNT = BLOCKS.register("prank_tnt",
+            () -> new PrankTntBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PINK)
+                    .instabreak()
+                    .sound(SoundType.GRASS)));
 }

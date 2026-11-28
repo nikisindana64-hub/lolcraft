@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "lolcraft:party_popper"
+    },
+    {
+      "item": "lolcraft:cream_pie"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "result": {
+    "id": "lolcraft:prank_tnt",
+    "count": 1
+  }
+}

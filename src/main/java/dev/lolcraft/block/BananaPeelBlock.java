@@ -1,6 +1,8 @@
 package dev.lolcraft.block;
 
 import com.mojang.serialization.MapCodec;
+import dev.lolcraft.util.LaughTrack;
+import net.minecraft.server.level.ServerLevel;
 import dev.lolcraft.registry.ModEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.core.BlockPos;
@@ -96,6 +98,9 @@ public class BananaPeelBlock extends Block {
         level.playSound(null, pos, SoundEvents.SLIME_BLOCK_FALL, SoundSource.BLOCKS, 1.0F, 1.4F);
         level.playSound(null, pos, SoundEvents.GOAT_SCREAMING_AMBIENT, SoundSource.NEUTRAL, 1.0F, 1.2F);
 
+        if (level instanceof ServerLevel serverLevel) {
+            LaughTrack.play(serverLevel, living.getX(), living.getY(), living.getZ());
+        }
         if (living instanceof Player player) {
             String msg = MESSAGES[level.random.nextInt(MESSAGES.length)];
             player.displayClientMessage(Component.literal(msg), true);

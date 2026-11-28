@@ -25,8 +25,18 @@ import java.util.Random;
 @EventBusSubscriber(modid = LolCraft.MOD_ID)
 public class EffectEvents {
     private static final Random RANDOM = new Random();
-    /** Сколько тиков до конца эффекта тяги длится сама тяга. Всё, что дольше, это разгон. */
+    /** Тяга при одной миске бобов (5 с). Каждая следующая миска добавляет ещё JET_EXTRA_TICKS. */
     public static final int JET_THRUST_TICKS = 100;
+    public static final int JET_EXTRA_TICKS = 60;
+    public static final int JET_MAX_AMPLIFIER = 9;
+
+    /**
+     * Сколько тиков до конца эффекта длится сама тяга при данной амплитуде (амплитуда = съеденные миски - 1).
+     * Всё, что дольше этого остатка, считается разгоном. Клиент использует то же правило.
+     */
+    public static int thrustTicks(int amplifier) {
+        return JET_THRUST_TICKS + JET_EXTRA_TICKS * amplifier;
+    }
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
@@ -40,7 +50,7 @@ public class EffectEvents {
 
         MobEffectInstance jet = living.getEffect(ModEffects.JET);
         if (jet != null) {
-            jet(living, server, jet.getDuration());
+            jet(living, server, jet.getDuration(), jet.getAmplifier());
         }
         if (!(living instanceof Player) && living.hasEffect(ModEffects.DIZZY)) {
             stagger(living);
@@ -50,8 +60,9 @@ public class EffectEvents {
         }
     }
 
-    private static void jet(LivingEntity living, ServerLevel server, int duration) {
-        if (duration > JET_THRUST_TICKS) {
+    private static void jet(LivingEntity living, ServerLevel server, int duration, int amp) {
+        int thrust = thrustTicks(amp);
+        if (duration > thrust) {
             // разгон: живот урчит и булькает
             if (living.tickCount % 12 == 0) {
                 server.playSound(null, living.blockPosition(), SoundEvents.PUFFER_FISH_BLOW_OUT,
@@ -62,24 +73,35 @@ public class EffectEvents {
             return;
         }
 
+        if (duration == thrust) {
+            // старт: бабах и облако
+            server.playSound(null, living.blockPosition(), SoundEvents.PUFFER_FISH_BLOW_UP,
+                    SoundSource.NEUTRAL, 2.0F, 0.4F);
+            server.sendParticles(ParticleTypes.POOF, living.getX(), living.getY() + 0.5, living.getZ(),
+                    25, 0.4, 0.2, 0.4, 0.08);
+        }
+
         // тяга: ускоряемся по взгляду, падение не вредит
         Vec3 look = living.getLookAngle();
         Vec3 dm = living.getDeltaMovement();
-        double nx = dm.x + look.x * 0.11;
-        double nz = dm.z + look.z * 0.11;
-        double ny = Mth.clamp(dm.y + 0.06 + look.y * 0.07, -0.5, 0.8);
+        // Чем больше мисок, тем сильнее тяга и выше потолок скорости: дальше летишь.
+        double power = 1.0 + 0.3 * amp;
+        double maxSpeed = 1.1 + 0.25 * amp;
+        double nx = dm.x + look.x * 0.11 * power;
+        double nz = dm.z + look.z * 0.11 * power;
+        double ny = Mth.clamp(dm.y + 0.06 + look.y * 0.07 * power, -0.5, 0.8 + 0.12 * amp);
         double horizontal = Math.sqrt(nx * nx + nz * nz);
-        if (horizontal > 1.1) {
-            nx *= 1.1 / horizontal;
-            nz *= 1.1 / horizontal;
+        if (horizontal > maxSpeed) {
+            nx *= maxSpeed / horizontal;
+            nz *= maxSpeed / horizontal;
         }
         living.setDeltaMovement(nx, ny, nz);
         living.hurtMarked = true;
         living.fallDistance = 0.0F;
 
         Vec3 back = living.position().add(look.scale(-0.5)).add(0.0, living.getBbHeight() * 0.45, 0.0);
-        server.sendParticles(ParticleTypes.SNEEZE, back.x, back.y, back.z, 2, 0.1, 0.1, 0.1, 0.02);
-        server.sendParticles(ParticleTypes.CLOUD, back.x, back.y, back.z, 1, 0.1, 0.1, 0.1, 0.01);
+        server.sendParticles(ParticleTypes.SNEEZE, back.x, back.y, back.z, 2 + amp, 0.1, 0.1, 0.1, 0.02);
+        server.sendParticles(ParticleTypes.CLOUD, back.x, back.y, back.z, 1 + amp, 0.1, 0.1, 0.1, 0.01 + 0.01 * amp);
         if (living.tickCount % 3 == 0) {
             server.playSound(null, living.blockPosition(), SoundEvents.PUFFER_FISH_BLOW_OUT,
                     SoundSource.NEUTRAL, 1.0F, 0.5F + RANDOM.nextFloat() * 0.3F);

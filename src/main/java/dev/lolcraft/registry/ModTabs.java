@@ -27,6 +27,9 @@ public class ModTabs {
                         output.accept(ModItems.CREAM_PIE.get());
                         output.accept(ModItems.BEANS.get());
                         output.accept(ModItems.CLOWN_NOSE.get());
+                        output.accept(ModItems.SQUIRT_FLOWER.get());
+                        output.accept(ModItems.MAGIC_HAT.get());
+                        output.accept(ModItems.PRANK_TNT.get());
                         output.accept(ModItems.JOKE_MERCHANT_SPAWN_EGG.get());
                     })
                     .build());

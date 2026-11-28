@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "fuse=0": {
+      "model": "lolcraft:block/prank_tnt"
+    },
+    "fuse=1": {
+      "model": "lolcraft:block/prank_tnt"
+    },
+    "fuse=2": {
+      "model": "lolcraft:block/prank_tnt"
+    },
+    "fuse=3": {
+      "model": "lolcraft:block/prank_tnt"
+    },
+    "fuse=4": {
+      "model": "lolcraft:block/prank_tnt"
+    },
+    "fuse=5": {
+      "model": "lolcraft:block/prank_tnt"
+    }
+  }
+}

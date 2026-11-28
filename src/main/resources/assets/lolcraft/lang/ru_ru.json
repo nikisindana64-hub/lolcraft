@@ -21,12 +21,17 @@
   "effect.lolcraft.cream_face": "Торт на лице",
   "item.lolcraft.beans": "Миска бобов",
   "item.lolcraft.clown_nose": "Клоунский набор",
-  "tooltip.lolcraft.beans": "Съешь и через несколько секунд включится реактивная тяга: лети куда смотришь. Возвращает миску.",
+  "tooltip.lolcraft.beans": "Съешь и через 2 секунды включится реактивная тяга: лети куда смотришь. Чем больше мисок съешь подряд, тем сильнее тяга и дальше полёт. Возвращает миску.",
   "tooltip.lolcraft.clown_nose": "Красный нос и радужный парик. Жители деревни в восторге, а каждый прыжок сопровождается хонком.",
   "tooltip.lolcraft.banana_trap": "Присядь и ткни в блок: банан превратится в кожуру-ловушку.",
   "effect.lolcraft.dizzy": "Головокружение",
   "effect.lolcraft.stinky": "Вонючка",
   "effect.lolcraft.jet": "Реактивная тяга",
   "effect.lolcraft.shrunk": "Малыш",
-  "effect.lolcraft.giant": "Великан"
+  "effect.lolcraft.giant": "Великан",
+  "item.lolcraft.squirt_flower": "Цветок-брызгалка",
+  "item.lolcraft.magic_hat": "Шляпа фокусника",
+  "block.lolcraft.prank_tnt": "Шутейная ТНТ",
+  "tooltip.lolcraft.squirt_flower": "ПКМ: струя воды на 5 блоков. Смывает торт, тушит огонь, а эндерменов и ифритов ранит.",
+  "tooltip.lolcraft.magic_hat": "ПКМ: достаёт из шляпы кролика, курицу, цветы или торты. Иногда ничего."
 }

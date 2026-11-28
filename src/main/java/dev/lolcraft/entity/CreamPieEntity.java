@@ -4,6 +4,7 @@ import dev.lolcraft.Config;
 import dev.lolcraft.registry.ModEffects;
 import dev.lolcraft.registry.ModEntities;
 import dev.lolcraft.registry.ModItems;
+import dev.lolcraft.util.LaughTrack;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -74,6 +75,9 @@ public class CreamPieEntity extends ThrowableItemProjectile {
             int ticks = Config.CREAM_SECONDS.get() * 20;
             target.addEffect(new MobEffectInstance(ModEffects.CREAM_FACE, ticks, 0, false, false, true), getOwner());
 
+            if (target instanceof net.minecraft.world.entity.player.Player) {
+                LaughTrack.play(server, target.getX(), target.getY(), target.getZ());
+            }
             Vec3 face = target.getEyePosition();
             server.sendParticles(crumbs(ModItems.CREAM_PIE.get()), face.x, face.y, face.z, 40, 0.3, 0.25, 0.3, 0.14);
             server.sendParticles(crumbs(Items.SWEET_BERRIES), face.x, face.y, face.z, 14, 0.3, 0.25, 0.3, 0.16);

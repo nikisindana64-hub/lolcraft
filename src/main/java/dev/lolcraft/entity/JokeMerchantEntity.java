@@ -1,6 +1,10 @@
 package dev.lolcraft.entity;
 
 import dev.lolcraft.registry.ModItems;
+import dev.lolcraft.util.Confetti;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -42,6 +46,9 @@ public class JokeMerchantEntity extends WanderingTrader {
         offers.add(buy(3, new ItemStack(ModItems.CREAM_PIE.get(), 4), 12, 4));
         offers.add(buy(3, new ItemStack(ModItems.BEANS.get(), 2), 8, 4));
         offers.add(buy(5, new ItemStack(ModItems.CLOWN_NOSE.get(), 1), 4, 6));
+        offers.add(buy(3, new ItemStack(ModItems.SQUIRT_FLOWER.get(), 1), 8, 4));
+        offers.add(buy(6, new ItemStack(ModItems.MAGIC_HAT.get(), 1), 4, 6));
+        offers.add(buy(7, new ItemStack(ModItems.PRANK_TNT.get(), 1), 4, 8));
         offers.add(buy(4, new ItemStack(ModItems.WHOOPEE_CUSHION.get(), 1), 6, 5));
         offers.add(buy(6, new ItemStack(ModItems.SLIPPER.get(), 1), 4, 8));
         offers.add(buy(8, new ItemStack(ModItems.CHICKEN_GRENADE.get(), 1), 4, 10));
@@ -55,6 +62,21 @@ public class JokeMerchantEntity extends WanderingTrader {
 
     private static MerchantOffer buy(int emeralds, ItemStack result, int maxUses, int xp) {
         return new MerchantOffer(new ItemCost(Items.EMERALD, emeralds), result, maxUses, xp, 0.05F);
+    }
+
+    /** Вместо блеяния жителя: «хонк» уточки, а в разговоре обычный торговый звук. */
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return isTrading() ? SoundEvents.VILLAGER_TRADE : SoundEvents.PUFFER_FISH_STING;
+    }
+
+    /** Каждая сделка заканчивается салютом. */
+    @Override
+    public void notifyTrade(MerchantOffer offer) {
+        super.notifyTrade(offer);
+        if (level() instanceof ServerLevel server) {
+            Confetti.burstWithSound(server, getX(), getY() + 1.9, getZ());
+        }
     }
 
     @Override

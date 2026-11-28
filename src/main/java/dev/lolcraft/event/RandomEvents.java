@@ -25,7 +25,9 @@ import net.minecraft.world.phys.Vec3;
 import dev.lolcraft.entity.CreamPieEntity;
 import dev.lolcraft.entity.JokeMerchantEntity;
 import dev.lolcraft.registry.ModEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.monster.Creeper;
 
 import java.util.ArrayList;
@@ -61,7 +63,9 @@ public final class RandomEvents {
             new Entry("prank_creeper", RandomEvents::prankCreeper),
             new Entry("squeaky_steps", RandomEvents::squeakySteps),
             new Entry("mob_party", RandomEvents::mobParty),
-            new Entry("bean_day", RandomEvents::beanDay));
+            new Entry("bean_day", RandomEvents::beanDay),
+            new Entry("honk_storm", RandomEvents::honkStorm),
+            new Entry("magic_hat", RandomEvents::magicHat));
 
     private static final String[] CHICKEN_NAMES = {
             "Генерал Кудах", "Курочка Ряба", "Чикен Ниндзя", "Боевая Курица",
@@ -329,6 +333,46 @@ public final class RandomEvents {
         }
         level.playSound(null, player.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 2.0F, 0.8F);
         tell(player, "Вечеринка для всех! Даже враги сегодня друзья. Недолго.");
+        return true;
+    }
+
+    /** 15 секунд все вокруг, включая тебя, хонкают и пускают ноты. */
+    private static boolean honkStorm(ServerPlayer player, ServerLevel level) {
+        long until = level.getGameTime() + 300L;
+        List<LivingEntity> all = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(24.0));
+        for (LivingEntity e : all) {
+            e.getPersistentData().putLong(HonkEvents.HONK_KEY, until);
+        }
+        level.playSound(null, player.blockPosition(), SoundEvents.PUFFER_FISH_STING, SoundSource.NEUTRAL, 2.0F, 0.5F);
+        tell(player, "Хонк-шторм! Все вокруг гудят, как стая озабоченных гусей.");
+        return true;
+    }
+
+    /** Из воздуха вокруг игрока выскакивает стайка кроликов. */
+    private static boolean magicHat(ServerPlayer player, ServerLevel level) {
+        int spawned = 0;
+        for (int i = 0; i < 7; i++) {
+            double a = i * (Math.PI * 2.0 / 7.0);
+            BlockPos base = BlockPos.containing(player.getX() + Math.cos(a) * 2.5, player.getY(), player.getZ() + Math.sin(a) * 2.5);
+            BlockPos spot = findGround(level, base);
+            if (spot == null) {
+                continue;
+            }
+            Rabbit rabbit = EntityType.RABBIT.create(level);
+            if (rabbit == null) {
+                continue;
+            }
+            rabbit.moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
+            rabbit.setCustomName(Component.literal("Кролик из шляпы"));
+            level.addFreshEntity(rabbit);
+            level.sendParticles(ParticleTypes.POOF, rabbit.getX(), rabbit.getY() + 0.3, rabbit.getZ(), 12, 0.2, 0.2, 0.2, 0.03);
+            spawned++;
+        }
+        if (spawned == 0) {
+            return false;
+        }
+        level.playSound(null, player.blockPosition(), SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.PLAYERS, 1.5F, 1.2F);
+        tell(player, "Кто-то где-то потерял шляпу. Угадай, откуда столько кроликов.");
         return true;
     }
 

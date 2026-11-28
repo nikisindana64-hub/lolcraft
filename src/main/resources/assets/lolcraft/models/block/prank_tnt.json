@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "lolcraft:block/prank_tnt_top",
+    "bottom": "lolcraft:block/prank_tnt_bottom",
+    "side": "lolcraft:block/prank_tnt_side"
+  }
+}

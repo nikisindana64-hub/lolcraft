@@ -2,6 +2,7 @@ package dev.lolcraft.client;
 
 import dev.lolcraft.ClientConfig;
 import dev.lolcraft.LolCraft;
+import dev.lolcraft.event.EffectEvents;
 import dev.lolcraft.registry.ModEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -66,7 +67,7 @@ public class ClientEffectEvents {
         }
 
         EffectState.Tracker jet = EffectState.JET;
-        if (jet.active && jet.remaining <= 100) {
+        if (jet.active && jet.remaining <= EffectEvents.thrustTicks(jet.amplifier)) {
             // Тяга включена: вибрация корпуса.
             event.setRoll(event.getRoll() + Mth.sin(t * 2.7F) * 0.7F);
             event.setPitch(event.getPitch() + Mth.sin(t * 3.3F) * 0.35F);
@@ -75,14 +76,16 @@ public class ClientEffectEvents {
 
     @SubscribeEvent
     public static void onComputeFov(ViewportEvent.ComputeFov event) {
-        if (!ClientConfig.CAMERA.get() || !EffectState.JET.active || EffectState.JET.remaining > 100) {
+        EffectState.Tracker jet = EffectState.JET;
+        int thrust = EffectEvents.thrustTicks(jet.amplifier);
+        if (!ClientConfig.CAMERA.get() || !jet.active || jet.remaining > thrust) {
             return;
         }
-        // Плавно разгоняемся в начале тяги и сбрасываем в конце.
+        // Плавно разгоняемся в начале тяги и сбрасываем в конце. Чем больше мисок, тем шире FOV.
         float partial = (float) event.getPartialTick();
-        float in = Mth.clamp((100.0F - EffectState.JET.left(partial)) / 10.0F, 0.0F, 1.0F);
-        float out = Mth.clamp(EffectState.JET.left(partial) / 10.0F, 0.0F, 1.0F);
-        event.setFOV(event.getFOV() + 6.0F * Math.min(in, out));
+        float in = Mth.clamp((thrust - jet.left(partial)) / 10.0F, 0.0F, 1.0F);
+        float out = Mth.clamp(jet.left(partial) / 10.0F, 0.0F, 1.0F);
+        event.setFOV(event.getFOV() + (6.0F + 1.5F * jet.amplifier) * Math.min(in, out));
     }
 
     /** Частицы вокруг любых существ с эффектами. Для себя от первого лица ничего не рисуем: мешает обзору. */

@@ -21,12 +21,17 @@
   "effect.lolcraft.cream_face": "Pie in the Face",
   "item.lolcraft.beans": "Bowl of Beans",
   "item.lolcraft.clown_nose": "Clown Kit",
-  "tooltip.lolcraft.beans": "Eat it and a few seconds later jet propulsion kicks in: fly where you look. Returns the bowl.",
+  "tooltip.lolcraft.beans": "Eat it and after 2 seconds jet propulsion kicks in: fly where you look. The more bowls you eat in a row, the stronger the thrust and the farther you fly. Returns the bowl.",
   "tooltip.lolcraft.clown_nose": "Red nose and rainbow wig. Villagers adore you, and every jump goes HONK.",
   "tooltip.lolcraft.banana_trap": "Sneak and click a block: the banana becomes a peel trap.",
   "effect.lolcraft.dizzy": "Dizzy",
   "effect.lolcraft.stinky": "Stinky",
   "effect.lolcraft.jet": "Jet Propulsion",
   "effect.lolcraft.shrunk": "Tiny",
-  "effect.lolcraft.giant": "Giant"
+  "effect.lolcraft.giant": "Giant",
+  "item.lolcraft.squirt_flower": "Squirting Flower",
+  "item.lolcraft.magic_hat": "Magician's Hat",
+  "block.lolcraft.prank_tnt": "Prank TNT",
+  "tooltip.lolcraft.squirt_flower": "Right-click: water jet up to 5 blocks. Washes off cream, puts out fire, hurts Endermen and Blazes.",
+  "tooltip.lolcraft.magic_hat": "Right-click: pulls a rabbit, a chicken, flowers or pies out of the hat. Sometimes nothing."
 }

@@ -22,5 +22,9 @@ public class Config {
             .comment("Сколько секунд торт держится на лице после попадания")
             .defineInRange("creamPieSeconds", 8, 2, 60);
 
+    public static final ModConfigSpec.BooleanValue LAUGH_TRACK = BUILDER
+            .comment("Закадровый смех после падений, смертей, бананов и тортов")
+            .define("laughTrack", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 }
