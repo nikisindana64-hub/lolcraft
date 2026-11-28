@@ -11,7 +11,7 @@ public final class VillagerFx {
     public static void unhappy(Villager villager) {
         villager.setUnhappyCounter(40);   // житель мотает головой
         if (!villager.level().isClientSide) {
-            villager.playSound(SoundEvents.VILLAGER_NO, villager.getSoundVolume(), villager.getVoicePitch());
+            villager.playSound(SoundEvents.VILLAGER_NO, 1.0F, 0.9F + villager.getRandom().nextFloat() * 0.2F);
         }
     }
 }
