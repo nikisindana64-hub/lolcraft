@@ -1,5 +1,6 @@
 package dev.lolcraft.event;
 
+import dev.lolcraft.util.VillagerFx;
 import dev.lolcraft.LolCraft;
 import dev.lolcraft.registry.ModEffects;
 import net.minecraft.core.particles.ParticleTypes;
@@ -108,7 +109,7 @@ public class EffectEvents {
             if (!other.hasEffect(ModEffects.STINKY) && RANDOM.nextInt(5) == 0) {
                 other.addEffect(new MobEffectInstance(ModEffects.STINKY, 120, 0, false, false, true));
                 if (other instanceof Villager villager) {
-                    villager.setUnhappy();
+                    VillagerFx.unhappy(villager);
                 }
             }
         }

@@ -1,5 +1,6 @@
 package dev.lolcraft.block;
 
+import dev.lolcraft.util.VillagerFx;
 import com.mojang.serialization.MapCodec;
 import dev.lolcraft.registry.ModEffects;
 import net.minecraft.core.BlockPos;
@@ -87,7 +88,7 @@ public class WhoopeeCushionBlock extends Block {
                 new AABB(pos).inflate(4.0), e -> e != living);
         for (LivingEntity other : nearby) {
             if (other instanceof Villager villager) {
-                villager.setUnhappy();
+                VillagerFx.unhappy(villager);
             } else if (other instanceof Player victim) {
                 victim.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120));
                 victim.addEffect(new MobEffectInstance(ModEffects.STINKY, 120, 0, false, false, true));
